@@ -2,12 +2,12 @@
   "kind": "satellite",
   "pid": "tom_tomsk",
   "state": "ok",
-  "checked_at": "2026-11-29T12:06:53.749517+00:00",
-  "last_success_at": "2026-11-29T12:06:53.749517+00:00",
+  "checked_at": "2026-11-30T14:13:59.669240+00:00",
+  "last_success_at": "2026-11-30T14:13:59.669240+00:00",
   "result": {
     "state": "ok",
-    "acquired_at": "2026-11-27T05:41:59.024000Z",
+    "acquired_at": "2026-11-29T05:32:01.025000Z",
     "observed_fraction": 0.0,
-    "version": "S2B_MSIL2A_20261127T054159_R005_T45VUC_20261127T073544"
+    "version": "S2C_MSIL2A_20261129T053201_R105_T45VUC_20261129T083607"
   }
 }
