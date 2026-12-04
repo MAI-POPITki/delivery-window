@@ -30,3 +30,8 @@ data/handling_wind/
 # Ежедневные обзорные PNG NASA GIBS; каталог и даты сохраняются в git.
 data/daily_imagery/previews/
 data/daily_imagery/.update.lock
+
+# Lena case: local decisions, live responses and preview/test artifacts.
+data/northern_supply/decisions/
+data/northern_supply/runtime/
+.local-lena/

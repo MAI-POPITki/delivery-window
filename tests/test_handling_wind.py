@@ -123,6 +123,9 @@ if result is not None:st.session_state['test_capacities']=[t.capacity_t.tolist()
         self.assertEqual(app.session_state['test_capacities'],[[0.],[0.]])
         for terminal in ['load','unload']:
             prefix='test_wind_'+terminal
+            # Fixture hours are UTC. In Asia/Yakutsk the first local hour is
+            # already before the archived end-of-day decision cutoff.
+            app.text_input(key=prefix+'_tz').set_value('UTC')
             for suffix,value in [('_lat',62.),('_lon',129.),('_speed',10.),('_gust',15.),('_batch',10.)]:
                 app.number_input(key=prefix+suffix).set_value(value)
             app.text_input(key=prefix+'_basis').set_value('Test fixture equipment limit')

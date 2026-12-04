@@ -64,7 +64,7 @@ class WaterbodyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'целостность'):W.load_sample(path.parent)
 
     def test_dashboard_deep_link(self):
-        app=AppTest.from_file(str(W.M.ROOT/'app/dashboard.py'))
+        app=AppTest.from_file(str(W.M.ROOT/'app/legacy_dashboard.py'))
         app.query_params['module']='waterbodies';app.run(timeout=30)
         self.assertFalse(app.exception)
         self.assertEqual(app.title[0].value,'Водоёмы · бета')

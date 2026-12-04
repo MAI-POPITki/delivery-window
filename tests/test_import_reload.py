@@ -22,7 +22,7 @@ class ImportReloadTests(unittest.TestCase):
             view.load_points = stale
             flood._loaded_mtime_ns = 0
             view._loaded_mtime_ns = 0
-            app = AppTest.from_file('app/dashboard.py', default_timeout=90)
+            app = AppTest.from_file('app/legacy_dashboard.py', default_timeout=90)
             app.query_params['module'] = 'flood'
             app.run()
             assert not app.exception, [error.message for error in app.exception]
@@ -57,7 +57,7 @@ class ImportReloadTests(unittest.TestCase):
             forecast.forecast = stale_forecast
             forecast._loaded_mtime_ns = 0
 
-            app = AppTest.from_file('app/dashboard.py', default_timeout=90)
+            app = AppTest.from_file('app/legacy_dashboard.py', default_timeout=90)
             app.session_state['dashboard_open'] = True
             app.run()
             assert not app.exception, [error.message for error in app.exception]

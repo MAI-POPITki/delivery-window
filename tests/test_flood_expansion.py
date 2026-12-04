@@ -30,7 +30,7 @@ class ExpansionTests(unittest.TestCase):
                 self.assertTrue(meta['observation']['item_id'].startswith('S2'))
 
     def test_new_region_explains_coverage_and_opens_satellite(self):
-        app=AppTest.from_file(str(M.ROOT/'app/dashboard.py'),default_timeout=90)
+        app=AppTest.from_file(str(M.ROOT/'app/legacy_dashboard.py'),default_timeout=90)
         app.query_params['module']='flood';app.run()
         app.sidebar.selectbox(key='m1_flood_region').select('Омская область').run()
         self.assertFalse(app.exception,[e.message for e in app.exception])

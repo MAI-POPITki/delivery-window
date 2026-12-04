@@ -1,4 +1,4 @@
-"""Run the working ZXC checkout with automatic refresh and an optional browser."""
+"""Run the Lena case (or the legacy dashboard) from the selected checkout."""
 import argparse
 import importlib.util
 import os
@@ -18,19 +18,19 @@ def main():
     parser.add_argument('--port', type=int, default=8501)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--no-browser', action='store_true')
+    parser.add_argument('--legacy', action='store_true', help='Open the original multi-region dashboard')
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error('Port must be between 1 and 65535')
     branch = subprocess.check_output(['git', '-C', str(ROOT), 'branch', '--show-current'], text=True).strip()
-    if branch.lower() != 'zxc':
-        parser.error(f'Expected ZXC, found {branch!r}. Switch your checkout to ZXC first.')
     if importlib.util.find_spec('streamlit') is None:
-        parser.error(f'Streamlit is missing. Install requirements.txt using this Python: {sys.executable}')
+        parser.error(f'Streamlit is missing. Install requirements-lena.txt using this Python: {sys.executable}')
     commit = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', '--short', 'HEAD'], text=True).strip()
     url = f'http://localhost:{args.port}'
     print(f'Local preview: {branch} / {commit}\n{url}\nEdits reload automatically. Stop: Ctrl+C.', flush=True)
     env = {**os.environ, 'OKNO_LOCAL_PREVIEW': '1', 'PYTHONUNBUFFERED': '1'}
-    command = [sys.executable, '-m', 'streamlit', 'run', str(ROOT/'app/dashboard.py'),
+    entry = 'app/legacy_dashboard.py' if args.legacy else 'app/dashboard.py'
+    command = [sys.executable, '-m', 'streamlit', 'run', str(ROOT/entry),
                '--server.address', args.host, '--server.port', str(args.port),
                '--server.runOnSave', 'true', '--server.fileWatcherType', 'poll',
                '--server.headless', 'true', '--browser.gatherUsageStats', 'false']

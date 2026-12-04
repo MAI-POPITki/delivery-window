@@ -253,7 +253,7 @@ class SavedOfficialDataTests(unittest.TestCase):
     def test_dashboard_shows_coverage_and_data_for_every_supported_region(self):
         from streamlit.testing.v1 import AppTest
         with patch.dict(os.environ, {"OKNO_HYDRO_AUTO_REFRESH": "0"}):
-            app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app/dashboard.py"), default_timeout=90)
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app/legacy_dashboard.py"), default_timeout=90)
             app.session_state["dashboard_open"] = True
             app.run()
             for region in REGIONS:

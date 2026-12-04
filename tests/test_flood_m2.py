@@ -131,7 +131,7 @@ class FloodM2Tests(unittest.TestCase):
         self.assertTrue(any('устарел' in w.value for w in app.warning))
 
     def test_dashboard_direct_m2_link(self):
-        app=AppTest.from_file(str(M.ROOT/'app/dashboard.py'),default_timeout=60)
+        app=AppTest.from_file(str(M.ROOT/'app/legacy_dashboard.py'),default_timeout=60)
         app.query_params['module']='flood_m2'
         app.run()
         self.assertFalse(app.exception,[e.message for e in app.exception])

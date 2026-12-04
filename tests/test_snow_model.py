@@ -90,7 +90,7 @@ class SnowArtifactTests(unittest.TestCase):
 
 class SnowDashboardTests(unittest.TestCase):
     def test_new_regions_and_archive_keep_missing_closing_explicit(self):
-        app=AppTest.from_file(str(ROOT/'app/dashboard.py'),default_timeout=90)
+        app=AppTest.from_file(str(ROOT/'app/legacy_dashboard.py'),default_timeout=90)
         app.session_state['dashboard_open']=True
         app.run()
         for region,count in [('magadan',4),('chukotka',9)]:

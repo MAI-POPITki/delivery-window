@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ReplayDashboardTests(unittest.TestCase):
     def open_replay(self):
-        app = AppTest.from_file(str(ROOT/'app/dashboard.py'), default_timeout=120).run()
+        app = AppTest.from_file(str(ROOT/'app/legacy_dashboard.py'), default_timeout=120).run()
         app.button(key='open_dashboard').click().run()
         app.sidebar.button(key='activate_replay').click().run()
         self.assertFalse(app.exception, [e.message for e in app.exception])

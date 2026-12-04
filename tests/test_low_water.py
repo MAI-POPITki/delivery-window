@@ -57,7 +57,7 @@ class LowWaterTests(unittest.TestCase):
         with self.assertRaises(ValueError):L.forecast('2023-08-20',float('inf'))
 
     def test_dashboard_deep_link(self):
-        app=AppTest.from_file(str(L.M.ROOT/'app/dashboard.py'))
+        app=AppTest.from_file(str(L.M.ROOT/'app/legacy_dashboard.py'))
         app.query_params['module']='low_water'
         app.run(timeout=30)
         self.assertFalse(app.exception)
@@ -66,7 +66,7 @@ class LowWaterTests(unittest.TestCase):
         self.assertTrue(app.checkbox(key='beta_features').value)
 
     def test_beta_checkbox_hides_options_and_restores_stable_direction(self):
-        app=AppTest.from_file(str(L.M.ROOT/'app/dashboard.py'))
+        app=AppTest.from_file(str(L.M.ROOT/'app/legacy_dashboard.py'))
         app.session_state['dashboard_open']=True
         app.session_state['service_mode']='Паводки'
         app.run(timeout=45)

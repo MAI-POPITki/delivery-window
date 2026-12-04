@@ -238,7 +238,7 @@ class DashboardMapTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         with patch.dict("os.environ", {"OKNO_DAILY_IMAGERY_AUTO_REFRESH": "0", "OKNO_LANDSAT_AUTO_REFRESH": "0", "OKNO_GAOFEN_AUTO_REFRESH": "0",
                                       "OKNO_HYDRO_AUTO_REFRESH": "0"}):
-            app = AppTest.from_file(str(root/"app/dashboard.py"), default_timeout=120)
+            app = AppTest.from_file(str(root/"app/legacy_dashboard.py"), default_timeout=120)
             app.session_state["dashboard_open"] = True
             app.session_state["filter_season"] = 2027
             app.session_state["filter_date"] = date(2026, 11, 13)

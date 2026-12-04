@@ -91,7 +91,7 @@ class JourneyDataTests(unittest.TestCase):
 
 class JourneyUITests(unittest.TestCase):
     def app(self):
-        app=AppTest.from_file(str(ROOT/'app/dashboard.py'),default_timeout=90)
+        app=AppTest.from_file(str(ROOT/'app/legacy_dashboard.py'),default_timeout=90)
         for key,value in dict(filter_region='yakutia',filter_point='yakutsk_crossing',filter_season=2026,
                               filter_date=dt.date(2026,4,8)).items(): app.session_state[key]=value
         app.query_params['module']='journey'
